@@ -86,6 +86,7 @@ SQL лежит в `database/`: `01_schema.sql` (таблицы, ограниче
 | nginx не стартует, `cannot load certificate` | нет файлов сертификата в `deploy/certs/` | создать сертификат командой `mkcert` (см. выше) |
 | Браузер пишет «Подключение не защищено» | сертификат не доверенный | выполнить `mkcert -install` и перезапустить браузер |
 | API отвечает 500 «Сервер временно недоступен» | не заполнен `.env` или неверный ключ Supabase | проверить `SUPABASE_URL` и `SUPABASE_KEY`, перезапустить `docker compose up -d` |
+| nginx отвечает 504 на `/api/...`, в логах backend `getaddrinfo EAI_AGAIN your-project-ref.supabase.co` | в `.env` остался шаблонный адрес из `.env.example` | записать реальные `SUPABASE_URL` и `SUPABASE_KEY`, затем `docker compose up -d --force-recreate backend` (файл `.env` читается при создании контейнера) |
 | `permission denied for table` при запросе к API | не выполнены права из `01_schema.sql` | повторно выполнить блок `grant` и функции из схемы |
 | Порт 80 или 443 занят | на компьютере работает другой веб-сервер | остановить его или изменить порты в `docker-compose.yml` |
 | `zhekafit.localhost` не открывается | старый браузер не знает зону `.localhost` | добавить строку `127.0.0.1 zhekafit.localhost` в файл hosts |
