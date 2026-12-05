@@ -26,6 +26,10 @@ export function createApp({ db, cache, logger = true }) {
     if (err.type === 'entity.parse.failed') {
       return res.status(400).json({ error: 'Некорректный JSON' });
     }
+    if (err.name === 'AbortError') {
+      console.error('[api] Timeout', err.message);
+      return res.status(503).json({ error: 'База данных недоступна. Попробуйте позже' });
+    }
     console.error('[api]', err.message || err);
     res.status(500).json({ error: 'Сервер временно недоступен. Попробуйте позже' });
   });

@@ -6,6 +6,7 @@ services:
     env_file: .env
     environment:
       PORT: 3000
+      NODE_USE_ENV_PROXY: 1
     expose:
       - "3000"
     restart: unless-stopped
