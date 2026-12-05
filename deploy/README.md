@@ -55,13 +55,29 @@ SQL лежит в `database/`: `01_schema.sql` (таблицы, ограниче
 
 Таблицы: `zones`, `trainers`, `memberships`, `membership_zones`, `group_classes`, `schedule`, `clients`, `bookings`. Данные клиентов и заявок закрыты правилами RLS: напрямую их прочитать нельзя, только через функции `create_booking`, `find_booking` и `schedule_load`.
 
-## Скриншоты (папка `deploy/screenshots/`)
+## Скриншоты
 
-1. `docker-compose-ps.png`: вывод `docker compose ps`.
-2. `site-https.png`: страница `https://zhekafit.localhost` с замком в адресной строке.
-3. `network-api.png`: вкладка Network в DevTools, запрос `/api/memberships` и заголовки ответа.
-4. `docker-desktop.png`: список контейнеров в Docker Desktop с открытыми портами.
-5. `github-actions.png`: успешный запуск workflow CI (дополнительное задание).
+Все файлы лежат в папке `deploy/screenshots/`.
+
+**1. Вывод `docker compose ps`**
+
+![docker compose ps](screenshots/docker-compose-ps.png)
+
+**2. Страница проекта `https://zhekafit.localhost` с замком в адресной строке**
+
+![Сайт по HTTPS](screenshots/site-https.png)
+
+**3. Вкладка Network: запрос к API и заголовки ответа**
+
+![Network](screenshots/network-api.png)
+
+**4. Список контейнеров в Docker Desktop с открытыми портами**
+
+![Docker Desktop](screenshots/docker-desktop.png)
+
+**5. Успешное выполнение workflow GitHub Actions (дополнительное задание)**
+
+![GitHub Actions](screenshots/github-actions.png)
 
 ## Возникшие ошибки и способы устранения
 
@@ -81,3 +97,12 @@ SQL лежит в `database/`: `01_schema.sql` (таблицы, ограниче
 3. Хранить `.env` только на сервере или в секретах CI, использовать отдельный проект Supabase для продакшена.
 4. Ограничить CORS и заголовки доменом сайта, включить автоматический перезапуск и сбор логов.
 5. Автоматизировать выкладку: workflow GitHub Actions собирает образы, публикует их в реестр и по SSH перезапускает `docker compose pull && docker compose up -d`.
+
+## Проверка перед отправкой
+
+```bash
+git status                       # убедиться, что в списке нет .env, ключей и сертификатов
+git ls-files | grep -E "\.env$|\.pem$|\.key$"   # команда не должна ничего вывести
+```
+
+Файлы `.env`, `*.pem`, `*.key` и содержимое `deploy/certs/` исключены через `.gitignore`.
