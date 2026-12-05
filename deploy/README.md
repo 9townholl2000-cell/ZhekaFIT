@@ -69,7 +69,9 @@ SQL лежит в `database/`: `01_schema.sql` (таблицы, ограниче
 
 **3. Вкладка Network: запрос к API и заголовки ответа**
 
-![Network](screenshots/network-api.png)
+![Network, заголовки ответа](screenshots/network-api.png)
+
+![Network, заголовки запроса](screenshots/network-api-2.png)
 
 **4. Список контейнеров в Docker Desktop с открытыми портами**
 
