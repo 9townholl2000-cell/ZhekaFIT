@@ -161,11 +161,14 @@ declare
   v_limit integer;
   v_dow smallint;
 begin
-  if p_preferred_date < current_date or p_preferred_date > current_date + 60 then
+  if p_preferred_date < (now() at time zone 'Europe/Moscow')::date
+     or p_preferred_date > (now() at time zone 'Europe/Moscow')::date + 60 then
     raise exception 'Выберите дату в пределах ближайших 60 дней' using errcode = '22023';
   end if;
 
   if p_type = 'group' then
+    -- блокируем строку занятия, чтобы две заявки одновременно не заняли последнее место
+    perform 1 from schedule where id = p_schedule_id for update;
     select c.max_participants, s.day_of_week into v_limit, v_dow
     from schedule s join group_classes c on c.id = s.class_id
     where s.id = p_schedule_id;
@@ -244,6 +247,10 @@ alter table public.group_classes    enable row level security;
 alter table public.schedule         enable row level security;
 alter table public.clients          enable row level security;
 alter table public.bookings         enable row level security;
+
+grant usage on schema public to anon, authenticated;
+grant select on public.zones, public.trainers, public.memberships, public.membership_zones,
+  public.group_classes, public.schedule, public.schedule_view to anon, authenticated;
 
 -- Справочники доступны на чтение всем
 create policy "zones are public"            on public.zones            for select to anon, authenticated using (true);

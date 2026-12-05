@@ -10,6 +10,7 @@ export function Zones() {
   const { data, error, loading, retry } = useApi(api.zones);
   const [activeSlug, setActiveSlug] = useState('gym');
   const active = data?.find((z) => z.slug === activeSlug) ?? data?.[0];
+  const ready = Boolean(data?.length && active);
 
   return (
     <section className="section" id="zones" aria-labelledby="zones-title">
@@ -20,7 +21,7 @@ export function Zones() {
         </div>
         {loading && <Loading rows={3} />}
         {error && <ErrorState error={error} onRetry={retry} />}
-        {data && (
+        {ready && (
           <div className="zones">
             <svg className="floorplan" viewBox={`0 0 ${12 * CELL} ${8 * CELL}`} role="group" aria-label="Схема клуба">
               {data.map((z) => {

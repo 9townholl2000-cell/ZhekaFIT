@@ -54,7 +54,7 @@ export function formatPhoneInput(value) {
   digits = digits.slice(0, 10);
   const parts = ['+7'];
   if (digits.length) parts.push(` (${digits.slice(0, 3)}`);
-  if (digits.length >= 3) parts[1] += ')';
+  if (digits.length > 3) parts[1] += ')';
   if (digits.length > 3) parts.push(` ${digits.slice(3, 6)}`);
   if (digits.length > 6) parts.push(`-${digits.slice(6, 8)}`);
   if (digits.length > 8) parts.push(`-${digits.slice(8, 10)}`);

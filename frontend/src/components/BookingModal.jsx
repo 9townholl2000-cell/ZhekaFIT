@@ -64,7 +64,7 @@ function Field({ id, label, error, hint, children }) {
 
 export function BookingModal({ preset, onClose }) {
   const dialogRef = useRef(null);
-  const { data } = useApi(loadOptions);
+  const { data, error: loadError, retry } = useApi(loadOptions);
   const [schedule, trainers, memberships] = data ?? [[], [], []];
   const [form, setForm] = useState(() => emptyForm(preset));
   const [errors, setErrors] = useState({});
@@ -72,7 +72,7 @@ export function BookingModal({ preset, onClose }) {
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     const onCancel = (e) => {
       e.preventDefault();
       onClose();
@@ -171,6 +171,15 @@ export function BookingModal({ preset, onClose }) {
         ) : (
           <form onSubmit={submit} noValidate>
             <h2 id="booking-title">{TITLES[form.type]}</h2>
+
+            {loadError && (
+              <p className="form-error" role="alert">
+                Не удалось загрузить списки занятий и тренеров.{' '}
+                <button type="button" className="plan__more" onClick={retry}>
+                  Повторить
+                </button>
+              </p>
+            )}
 
             <div className="segmented" role="radiogroup" aria-label="Что хотите оформить">
               {TYPES.map(([value, label]) => (

@@ -30,7 +30,7 @@ export function BookingCheck() {
     try {
       setResult(await api.findBooking(code.trim(), phone));
     } catch (err) {
-      setError(err.message);
+      setError(Object.values(err.fields || {})[0] || err.message);
     } finally {
       setBusy(false);
     }
